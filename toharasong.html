@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Only For You 💖</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff5f9e, #ff9acb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Container */
+        body {
+            overflow: hidden;
+        }
+
+        /* Heart Style */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+        }
+
+        /* Top Tak Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.3) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Box */
+        .container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            padding: 50px 35px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+            color: white;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .lyrics {
+            font-size: 24px;
+            line-height: 1.8;
+            min-height: 120px;
+            font-weight: 600;
+            animation: fade 0.6s ease;
+            cursor: pointer;
+        }
+
+        /* Typing Cursor */
+        .typing::after {
+            content: "|";
+            animation: blink 0.7s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hearts -->
+    <div class="heart h1">💖</div>
+    <div class="heart h2">💕</div>
+    <div class="heart h3">💗</div>
+    <div class="heart h4">💘</div>
+
+    <!-- Main -->
+    <div class="container">
+
+        <h1>Only For You 💝</h1>
+
+        <div class="lyrics" id="lyrics">
+            💗 Wait for magic...
+        </div>
+
+    </div>
+
+    <!-- Hidden Audio -->
+    <audio id="song" src="tohare.mp3"></audio>
+
+    <script>
+
+        const song = document.getElementById("song");
+        const lyricsBox = document.getElementById("lyrics");
+
+        /* Synced Lyrics */
+        const timedLyrics = [
+
+            { text: "अंखिया चाहे तोहे देखत रही 💖", time: 0, speed: 100 },
+
+            { text: "तुही बाड़ू जान हो 💕", time: 4.0, speed: 80 },
+
+            { text: "बोला कब ले पूरा करबू 😍", time: 7.0, speed: 80 },
+
+            { text: "मनवा के अरमान हो ✨", time: 10.0, speed: 90 },
+
+            { text: "तोहरे से कइली हम पिरितिया 🫶🏻", time: 13.0, speed: 120 },
+
+            { text: "पिरितिया ... 💝", time: 16.5 },
+
+            { text: "नाही छूटी, पिरितिया 💗", time: 18.0, speed: 90 },
+
+            { text: "नाही टूटी नू हो 💞", time: 21.0, speed: 80 },
+
+            { text: "ए डार्लिंग 😍", time: 23.5, speed: 80 },
+
+            { text: "कहिया होई हमनी के मिलनवा 💝", time: 25.0, speed: 100 },
+
+            { text: "मिलनवा बीनू बया तरसे हो 🫣", time: 29.0, speed: 100 },
+
+            { text: "Thanks For Watching 💕 🫠", time: 32.5 },
+
+        ];
+
+        let index = 0;
+
+        /* Auto Play After Page Load */
+        window.onload = () => {
+
+            song.play().catch(() => {
+                lyricsBox.innerText = "🎬 Tap anywhere to start...";
+            });
+
+        };
+
+        /* If autoplay blocked */
+        document.body.addEventListener("click", () => {
+
+            if (song.paused) {
+                song.play();
+            } else {
+                song.pause();
+            }
+
+        });
+
+
+        function typeWriter(text, speed) {
+
+            lyricsBox.innerHTML = "";
+            lyricsBox.classList.add("typing");
+
+            let i = 0;
+
+            function typing() {
+                if (i < text.length) {
+                    lyricsBox.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else {
+                    lyricsBox.classList.remove("typing");
+                }
+            }
+
+            typing();
+        }
+
+
+
+        song.addEventListener("timeupdate", () => {
+
+            if (index < timedLyrics.length) {
+
+                if (song.currentTime >= timedLyrics[index].time) {
+
+                    typeWriter(
+                        timedLyrics[index].text,
+                        timedLyrics[index].speed
+                    );
+
+                    index++;
+
+                }
+            }
+
+        });
+
+
+
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+
+            const emojis = ["💖", "💕", "💗", "💘", "❤️"];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+            // Random left position
+            heart.style.left = Math.random() * 100 + "vw";
+
+            // Random size
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+            // Random animation duration
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+            // Remove after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create heart every 300ms
+        setInterval(createHeart, 300);
+
+
+
+
+    </script>
+
+</body>
+
+</html>
